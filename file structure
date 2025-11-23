@@ -1,0 +1,17 @@
+gallery/
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── templates/
+│   └── index.html
+├── docker-compose.yml
+└── uploads/       <-- This folder will hold uploaded images persistently
+
+gallery-mongo/
+├─ app/
+│  ├─ app.py
+│  ├─ requirements.txt
+│  └─ templates/
+│      └─ index.html
+├─ uploads/          # for storing uploaded images
+└─ docker-compose.yaml

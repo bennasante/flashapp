@@ -1,0 +1,97 @@
+# services:
+#   minigallery:
+#     image: bennasante/minigallery:1.0
+#     container_name: minigallery
+#     ports:
+#       - "5000:5000"
+#     volumes:
+#       - ./uploads:/app/static/uploads
+#     environment:
+#       UPLOAD_FOLDER: /app/static/uploads
+#       DEBUG: "False"
+#       APP_ENV: production
+#     restart: unless-stopped
+
+image: bennasante/minigallery:1.0
+This tells Docker which image to use for the container.
+
+Here it points to your MiniGallery image tagged 1.0 on Docker Hub.
+
+If the image isn’t local, Docker will pull it from the registry automatically.
+
+
+container_name: minigallery
+Assigns a friendly name to the container.
+
+Without it, Docker generates a random name like angry_turing.
+
+Makes commands easier: e.g., docker stop minigallery.
+
+ports:
+  - "5000:5000"
+Maps host port to container port.
+
+Syntax: "<host_port>:<container_port>"
+
+Here:
+
+5000 on your computer → 5000 inside the container
+
+Lets you access the Flask app at http://localhost:5000.
+
+
+volumes:
+  - ./uploads:/app/static/uploads
+Maps a folder on your host machine to a folder inside the container.
+
+Syntax: <host_folder>:<container_folder>
+
+Here:
+
+./uploads → folder in your project on your PC
+
+/app/static/uploads → where your app stores uploaded images in the container
+
+Why it matters:
+
+Uploads persist even if the container is removed.
+
+You can back them up or access them outside Docker.
+
+
+environment:
+  UPLOAD_FOLDER: /app/static/uploads
+  DEBUG: "False"
+  APP_ENV: production
+Passes environment variables into the container.
+
+UPLOAD_FOLDER → tells the app where to store uploaded images (inside container).
+
+DEBUG → turns Flask debug mode on or off (True shows detailed errors).
+
+APP_ENV → indicates which environment the app is running in (production, development, sandbox, testing).
+
+Key point: changing these doesn’t require rebuilding the image. You just change the YAML and restart the container.
+
+
+restart: unless-stopped
+Tells Docker when to restart the container automatically.
+
+Options:
+
+no → never restart automatically
+
+always → restart no matter what
+
+on-failure → restart only if the app crashes
+
+unless-stopped → restart automatically unless you manually stop it
+
+So if your container crashes or your PC reboots, Docker will bring it back up automatically.
+
+✅ TL;DR
+Key	What it does
+ports	Map container port → host port so browser can reach the app
+volumes	Map host folder → container folder for persistent uploads
+environment	Pass variables like debug mode, upload folder, and environment type
+restart	Auto-restart container if it stops unexpectedly

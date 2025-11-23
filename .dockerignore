@@ -1,0 +1,9 @@
+#Ignore the Dockerfile it self
+Dockerfile
+
+#Ignore python cache files
+*.pyc
+*.pyo
+
+# Ignore Python cache folders
+__pycache__/
